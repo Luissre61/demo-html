@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Luis Reyes Digital | HTML vs PDF</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0B0F17;
+            --card-bg: #161B22;
+            --accent: #00E5FF;
+            --accent-glow: rgba(0, 229, 255, 0.4);
+            --text-primary: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 500px;
+            padding-bottom: 180px; /* Espacio para que el contenido no quede oculto tras los botones */
+        }
+
+        /* --- Header & Hero --- */
+        header { padding: 40px 20px 20px; text-align: center; }
+        .brand { font-weight: 800; font-size: 0.85rem; letter-spacing: 2px; color: var(--text-primary); margin-bottom: 12px; display: block; opacity: 0.8; }
+        
+        .neon-badge {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .hero { padding: 20px; }
+        h1 { font-size: 2.2rem; line-height: 1.1; font-weight: 800; margin-bottom: 15px; }
+        .hero p { color: var(--text-secondary); font-size: 1rem; margin-bottom: 20px; }
+
+        /* --- Info Cards --- */
+        .summary-box {
+            margin: 0 20px 25px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+        }
+        .summary-box p { font-size: 0.95rem; }
+
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            margin: 0 20px 12px;
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            gap: 15px;
+            border: 1px solid var(--border);
+        }
+        .feature-icon { font-size: 1.3rem; }
+        .feature-text h3 { font-size: 0.95rem; margin-bottom: 4px; }
+        .feature-text p { font-size: 0.85rem; color: var(--text-secondary); }
+
+        /* --- BOTONES RESPONSIVOS (STICKY FOOTER) --- */
+        .cta-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+            /* Glassmorphism effect */
+            background: linear-gradient(to top, var(--bg) 70%, transparent);
+            padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); /* Soporte para notch de iPhone */
+        }
+
+        .cta-group {
+            width: 100%;
+            max-width: 440px; /* Limita el ancho en tablets para que no se estiren demasiado */
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            position: relative;
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Botón Principal: Probar WhatsApp */
+        .btn-whatsapp {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 8px 25px var(--accent-glow);
+            border: none;
+        }
+
+        .btn-whatsapp:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 10px var(--accent-glow);
+        }
+
+        /* Botón Secundario: Agendar */
+        .btn-schedule {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-schedule:active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(0.96);
+        }
+
+        /* Animación de pulso sutil para el botón principal */
+        @keyframes subtle-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse-effect {
+            animation: subtle-pulse 3s infinite ease-in-out;
+        }
+
+        /* Ajuste para pantallas muy pequeñas (iPhone SE, etc) */
+        @media (max-height: 670px) {
+            h1 { font-size: 1.8rem; }
+            .mobile-container { padding-bottom: 160px; }
+            .btn { padding: 12px 15px; font-size: 0.9rem; }
+            .cta-group { gap: 8px; }
+        }
+
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header class="fade-in">
+            <span class="brand">LUIS REYES DIGITAL</span>
+            <div class="neon-badge">El futuro del contenido interactivo</div>
+        </header>
+
+        <section class="hero fade-in">
+            <h1>Los PDFs quedaron en el pasado</h1>
+            <p>Aumenta la conversión cambiando los pdf aburridos por experiencias web livianas directo por WhatsApp o email.</p>
+        </section>
+
+        <div class="summary-box fade-in">
+            <p><strong>¿Por qué HTML?</strong> Se abre en 2 segundos, es 100% responsive y permite acciones inmediatas sin salir del navegador.</p>
+        </div>
+
+        <section class="features">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-text">
+                    <h3>Carga Instantánea</h3>
+                    <p>Ideal para clientes con poco tiempo y conexiones móviles.</p>
+                </div>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📊</div>
+                <div class="feature-text">
+                    <h3>Data en Tiempo Real</h3>
+                    <p>Sabrás exactamente cuándo y cuántas veces abren tu propuesta.</p>
+                </div>
+            </div>
+
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📱</div>
+                <div class="feature-text">
+                    <h3>100% Mobile First</h3>
+                    <p>Adaptación perfecta a cualquier pantalla. Olvida el "pinch-to-zoom" de los documentos antiguos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER DE ACCIÓN RESPONSIVO -->
+        <footer class="cta-footer fade-in">
+            <div class="cta-group">
+                <a href="https://wa.me/584125792701?text=Hola%20Luis,%20vi%20tu%20demo%20de%20HTML%20vs%20PDF%20en%20LinkedIn" 
+                   class="btn btn-whatsapp pulse-effect">
+                    <span>🚀 Probar Experiencia WhatsApp</span>
+                </a>
+                <a href="#" class="btn btn-schedule" onclick="alert('Aquí abriría tu Calendly o formulario')">
+                    <span>📅 Agendar Consulta Estratégica</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Efecto visual al hacer clic
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('touchstart', () => {
+                button.style.opacity = "0.8";
+            });
+            button.addEventListener('touchend', () => {
+                button.style.opacity = "1";
+            });
+        });
+    </script>
+</body>
+</html>
